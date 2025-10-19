@@ -1,0 +1,15 @@
+FROM nginx:alpine
+
+# Copia todos os seus arquivos (HTMLs, etc.) para o diretório de serviço do Nginx
+# O ponto (.) representa a pasta de origem no contexto de build (sua pasta de upload)
+COPY . /usr/share/nginx/html
+
+# Copia a sua configuração customizada para o Nginx
+# Esta linha substitui a configuração padrão que estava causando o erro 403 e a ausência de índice.
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# O Nginx escuta na porta 80 por padrão
+EXPOSE 80
+
+# Comando para manter o Nginx rodando em primeiro plano
+CMD ["nginx", "-g", "daemon off;"]
